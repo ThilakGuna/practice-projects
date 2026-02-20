@@ -1,0 +1,10 @@
+To run a specific directory:
+pytest test_cases/
+
+
+To run a specific file:
+pytest test_cases/test_customers.py
+
+
+To run a single test:
+pytest test_cases/test_customers.py::test_get_customer

@@ -1,0 +1,4 @@
+-> If queue is configured and apply_async is used for task, the queue should be mentioned explicitly.
+Even though the task should be pushed to default, the queue name should be mentioned.
+
+-> If delay is used, the task will be pushed to default queue by default

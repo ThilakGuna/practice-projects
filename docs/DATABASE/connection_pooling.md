@@ -1,0 +1,5 @@
+-> Connection pooling means maintaining the connections of the database and using it. 
+-> A connection is a thing that is used to communicate to the database
+-> Connection pool is the thing that is used to maintain the open connections.
+-> Using get_db is fine because it gives the connection and once the operation is over, the connection is closed.
+-> The closed connection is sent back to the pool for later use.

@@ -1,0 +1,33 @@
+version: "3.9"  #Version of docker compose file format
+
+#Services defines all the containers we need. Here web is a service, redis is a service, db is a service
+#Here we list all the containers as services to work together
+
+services:
+  web:
+    build: . # Builds the image from current directory docker file
+    ports:
+      - "8000:8000" # Maps host machine port 8000 with the container port. We can access as localhost:8000
+    depends_on: # Add the dependencies for the app here. Redis and db container is started before the app starts.
+      - redis
+      - db
+    environment:
+      DATABASE_URL: postgresql://neondb_owner:npg_Nk5t1chJegdo@ep-frosty-waterfall-adnjr3lv-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      REDIS_URL: redis://redis:6379/0
+
+
+  redis:
+    image: redis:7 #Uses the official redis v7 image
+    ports:
+      - "6379:6379" #Exposes Redis to your host machine
+
+  db:
+    image: postgres:15 #Uses postgresql version 15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mydb
+    volumes:
+      - db_data:/var/lib/postgresql/data # Before this : is the name of the volume (db_data). After : is the location of the volume
+    ports:
+      - "5432:5432" #Exposes Postgres to your host machine
